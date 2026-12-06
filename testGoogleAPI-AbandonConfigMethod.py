@@ -1,3 +1,4 @@
+import io, os  # credentials: env vars GOOGLE_API_KEY / GOOGLE_CSE_ID
 import configparser
 import requests
 import pandas as pd
@@ -7,7 +8,7 @@ import csv
 # config.read(filenames = 'testAPIKey.txt')
 # print(config.sections())
 # API_KEY = config.get('Google','googleapikey')
-API_KEY = "AIzaSyBhQRTi72A68uWHh-CpnDqq6mOgyDTbI6U"
+API_KEY = os.environ["GOOGLE_API_KEY"]
 SEARCH_ENGINE_ID = "b4735cf32d7d746ee"
 
 # gm = googlesearch.Client(key = apikey)
@@ -58,7 +59,7 @@ for i, search_item in enumerate(search_items, start=1):
 
 
 # custom searchengineid b4735cf32d7d746ee
-# custom search key AIzaSyBhQRTi72A68uWHh-CpnDqq6mOgyDTbI6U
+# custom search key (set GOOGLE_API_KEY env var)
 
 # Search Engine Code
 # <script async src="https://cse.google.com/cse.js?cx=b4735cf32d7d746ee">

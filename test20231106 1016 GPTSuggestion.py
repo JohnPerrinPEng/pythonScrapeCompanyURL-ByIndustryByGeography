@@ -1,3 +1,4 @@
+import io, os  # credentials: env vars GOOGLE_API_KEY / GOOGLE_CSE_ID
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from csv import writer
@@ -8,10 +9,10 @@ import json
 
 
 # Get Credentials
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credentialsJPSearch-SearchEngineID.txt","r")
+file = io.StringIO(os.environ["GOOGLE_CSE_ID"])
 cse_id=file.read()
 file.close()
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credJPSearch-CustomSearchAPIKey.txt","r")
+file = io.StringIO(os.environ["GOOGLE_API_KEY"])
 api_key = file.read()
 file.close()
 

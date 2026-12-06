@@ -1,3 +1,4 @@
+import io, os  # credentials: env vars GOOGLE_API_KEY / GOOGLE_CSE_ID
 import pandas as pd
 import csv
 from csv import writer
@@ -7,10 +8,10 @@ from googleapiclient.errors import HttpError
 from datetime import datetime
 
 # Get Google CSE Credentials and build service
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credentialsJPSearch-SearchEngineID.txt","r")
+file = io.StringIO(os.environ["GOOGLE_CSE_ID"])
 cse_id=file.read()
 file.close()
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credJPSearch-CustomSearchAPIKey.txt","r")
+file = io.StringIO(os.environ["GOOGLE_API_KEY"])
 api_key = file.read()
 file.close()
 service = build('customsearch', 'v1', developerKey=api_key)

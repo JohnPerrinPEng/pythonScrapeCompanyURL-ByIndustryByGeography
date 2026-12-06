@@ -1,3 +1,4 @@
+import io, os  # credentials: env vars GOOGLE_API_KEY / GOOGLE_CSE_ID
 import requests
 import pandas as pd
 from csv import writer
@@ -77,10 +78,10 @@ def make_request_with_backoff(url, max_tries=10):
 #                 delay = 2 ** i
 #                 time.sleep(delay)
 
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credentialsJPSearch-SearchEngineID.txt","r")
+file = io.StringIO(os.environ["GOOGLE_CSE_ID"])
 SEARCH_ENGINE_ID=file.read()
 file.close()
-file = open(r"C:\Users\perri\OneDrive\Documents\CODE\_Credentials\credJPSearch-CustomSearchAPIKey.txt","r")
+file = io.StringIO(os.environ["GOOGLE_API_KEY"])
 API_KEY = file.read()
 file.close()
 
@@ -143,7 +144,7 @@ with open(filename,'w',newline='') as f:
 # filename.close()
 
 # custom searchengineid b4735cf32d7d746ee
-# custom search key AIzaSyBhQRTi72A68uWHh-CpnDqq6mOgyDTbI6U
+# custom search key (set GOOGLE_API_KEY env var)
 
 # Search Engine Code
 # <script async src="https://cse.google.com/cse.js?cx=b4735cf32d7d746ee">
